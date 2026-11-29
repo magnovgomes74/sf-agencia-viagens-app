@@ -14,23 +14,28 @@ O repositório segue a estrutura padrão **Salesforce DX (SFDX)**, permitindo o 
 
 ---
 
-## 🛠️ Tecnologias e Recursos Utilizados
+## 🛠️ Tecnologias e Recursos Implementados
 
-* **Plataforma:** Salesforce CRM (Lightning Experience)
-* **Linguagem Back-end:** Apex (POO, Controllers MVC, Padrão DTO/Wrapper, Triggers e Batch Apex)
-* **Consultas e Dados:** SOQL e DML
-* **Automação Declarativa:** Salesforce Flows e Invocable Methods
-* **Ferramentas de Desenvolvimento:** Salesforce CLI (`sf`), Visual Studio Code e Git/GitHub
+* **Plataforma:** Salesforce CRM (Lightning Experience & App Builder)
+* **Modelagem de Dados:** 6 Objetos Personalizados (`Cliente__c`, `Destino__c`, `Pacote_de_Viagem__c`, `Atividade_Turistica__c`, `Pacote_Atividade__c` e `Reserva__c`) com relacionamentos *Master-Detail* e *Lookup*
+* **Regras de Negócio & Integridade:** Campos de Fórmula, *Roll-Up Summary* (controle automático de vagas e reservas), *Validation Rules* e *Record Types* (`Perenne` e `Sazonal`) com layouts dedicados
+* **Automação Declarativa:** *Screen Flow* (`Reserva_de_Pacote_Sazonal`) e *Scheduled-Triggered Flow* (`Envio_de_Alerta_de_Viagem_Agendado`) integrados a *Email Templates*
+* **Ferramentas de Desenvolvimento:** Salesforce CLI (`sf`), Visual Studio Code (SFDX) e Git/GitHub
+* **Roadmap (Próxima Fase — Desenvolvimento):** Classes Apex, Triggers, SOQL/DML e componentes Lightning Web Components (LWC)
 
----
-
-## 📂 Estrutura do Projeto
+## 📁 Estrutura do Projeto
 
 ```text
 agencia-magnovgomes-viagens/
-├── config/                  # Configurações de Scratch Orgs
-├── docs/                    # Documentação, logo e certificados do projeto
-├── force-app/main/default/  # Metadados principais (Classes Apex, Objetos, Triggers, Flows, LWC)
-├── manifest/                # Arquivos package.xml para deploy e retrieve
-├── scripts/                 # Scripts Apex anônimos e SOQL para testes
-└── sfdx-project.json        # Configuração raiz do projeto Salesforce DX
+├── config/                         # Configurações de Scratch Orgs
+├── docs/                           # Documentação e ativos visuais do projeto
+├── force-app/main/default/         # Metadados completos da aplicação (SFDX)
+│   ├── applications/               # Aplicativo Lightning (Agencia_Magno_Viagens)
+│   ├── email/                      # Templates de comunicação e alertas de viagem
+│   ├── flows/                      # Automações de tela e agendadas
+│   ├── layouts/                    # Layouts de página por tipo de registro
+│   ├── objects/                    # Objetos, campos, fórmulas, record types e regras
+│   └── tabs/                       # Guias personalizadas de navegação
+├── manifest/                       # Arquivo package.xml para deploy e retrieve
+├── scripts/                        # Scripts Apex anônimos e consultas SOQL
+└── sfdx-project.json               # Configuração raiz do projeto Salesforce DX
