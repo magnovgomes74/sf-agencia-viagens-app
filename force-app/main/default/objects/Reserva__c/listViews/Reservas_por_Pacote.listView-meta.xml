@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ListView xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Reservas_por_Pacote</fullName>
+    <columns>Cliente__c</columns>
+    <columns>Pacote_de_Viagem__c</columns>
+    <columns>Status_da_Reserva__c</columns>
+    <columns>Valor_da_Reserva__c</columns>
+    <columns>Quantidade_de_membros__c</columns>
+    <filterScope>Mine</filterScope>
+    <filters>
+        <field>Pacote_de_Viagem__c</field>
+        <operation>equals</operation>
+        <value>Porto Seguro - EcoPorto: Natureza e História</value>
+    </filters>
+    <label>Reservas por Pacote</label>
+</ListView>

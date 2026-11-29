@@ -1,0 +1,17 @@
+<html>
+<head>
+	<title></title>
+</head>
+<body style="height: auto; min-height: auto;">Olá {{{Recipient.FirstName}}},<br />
+<br />
+Estamos animados com sua próxima viagem para {{{Reserva__c.Destino__c}}}!<br />
+<br />
+📅 Data da viagem: {{{Reserva__c.Data_de_Inicio__c}}}<br />
+<br />
+Este é um lembrete que faltam {{{Reserva__c.Dias_de_Antecedencia__c}}} dia(s) antes da sua aventura começar.<br />
+<br />
+Verifique se todos os seus documentos estão em ordem, e entre em contato conosco caso precise de suporte.<br />
+<br />
+Boa viagem!<br />
+Equipe Agência Magno Viagens ✈️</body>
+</html>

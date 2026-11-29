@@ -1,0 +1,501 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+    <apiVersion>68.0</apiVersion>
+    <assignments>
+        <name>Armazenar_ID_do_Cliente_Selecionado</name>
+        <label>Armazenar ID do Cliente Selecionado</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignmentItems>
+            <assignToReference>varClienteId</assignToReference>
+            <operator>Assign</operator>
+            <value>
+                <elementReference>Lookup_Cliente.recordId</elementReference>
+            </value>
+        </assignmentItems>
+        <connector>
+            <targetReference>Dados_da_Reserva</targetReference>
+        </connector>
+    </assignments>
+    <choices>
+        <description>Busca um cliente já cadastrado.</description>
+        <name>Buscar_Cliente_Existente</name>
+        <choiceText>&lt;code&gt;Buscar Cliente Existente&lt;/code&gt;</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>BUSCAR_EXISTENTE</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <description>Cadastra um novo cliente.</description>
+        <name>Cadastrar_Novo_Cliente</name>
+        <choiceText>Cadastrar Novo Cliente</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>CADASTRAR_NOVO</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <description>Pagamento via cartão de Crédito.</description>
+        <name>Cartao_Credito</name>
+        <choiceText>Cartão de Crédito</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Cartão de Crédito</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <description>Pagamento via cartão de Débito.</description>
+        <name>Cartao_Debito</name>
+        <choiceText>Cartão de Débito</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Cartão de Débito</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <description>Pagamento em dinheiro.</description>
+        <name>Dinheiro</name>
+        <choiceText>Dinheiro</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Dinheiro</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <description>Pagamento via Pix.</description>
+        <name>Pix</name>
+        <choiceText>Pix</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Pix</stringValue>
+        </value>
+    </choices>
+    <choices>
+        <description>Pagamento por transferência bancária.</description>
+        <name>Transferencia</name>
+        <choiceText>Transferência Bancária</choiceText>
+        <dataType>String</dataType>
+        <value>
+            <stringValue>Transferência Bancária</stringValue>
+        </value>
+    </choices>
+    <decisions>
+        <description>Define se o funcionário buscará um cliente existente ou cadastrará um novo.</description>
+        <name>Decidir_Opcao_Cliente</name>
+        <label>Decidir Opção de Cliente</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Dados_da_Reserva</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Resultado padrão</defaultConnectorLabel>
+        <rules>
+            <name>Rota_Buscar_Cliente</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Opcao_Cliente</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>BUSCAR_EXISTENTE</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Selecionar_Cliente</targetReference>
+            </connector>
+            <label>Buscar Cliente Existente</label>
+        </rules>
+        <rules>
+            <name>Rota_Cadastrar_Cliente</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Opcao_Cliente</leftValueReference>
+                <operator>EqualTo</operator>
+                <rightValue>
+                    <stringValue>CADASTRAR_NOVO</stringValue>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Dados_do_Novo_Cliente</targetReference>
+            </connector>
+            <label>Cadastrar Novo Cliente</label>
+        </rules>
+    </decisions>
+    <decisions>
+        <description>Verifica se o pacote possui vagas suficientes para a quantidade de pessoas solicitada.</description>
+        <name>Verificar_Disponibilidade_de_Vagas</name>
+        <label>Verificar Disponibilidade de Vagas</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <defaultConnector>
+            <targetReference>Aviso_de_Indisponibilidade</targetReference>
+        </defaultConnector>
+        <defaultConnectorLabel>Sem Vargas Suficientes</defaultConnectorLabel>
+        <rules>
+            <name>Vagas_Disponiveis</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>Quantidade_de_Pessoas</leftValueReference>
+                <operator>LessThanOrEqualTo</operator>
+                <rightValue>
+                    <elementReference>Buscar_Pacote.Vagas_Disponiveis__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Criar_Reserva</targetReference>
+            </connector>
+            <label>Vagas Disponíveis</label>
+        </rules>
+    </decisions>
+    <description>Fluxo de tela para cadastro de reservas em pacotes sazonais, com validação de disponibilidade de vagas.</description>
+    <dynamicChoiceSets>
+        <name>Opcoes_Forma_Pagamento</name>
+        <dataType>Picklist</dataType>
+        <displayField xsi:nil="true"/>
+        <object xsi:nil="true"/>
+        <picklistField>Forma_de_Pagamento__c</picklistField>
+        <picklistObject>Reserva__c</picklistObject>
+    </dynamicChoiceSets>
+    <environments>Default</environments>
+    <interviewLabel>Reserva de Pacote Sazonal {!$Flow.CurrentDateTime}</interviewLabel>
+    <label>Reserva de Pacote Sazonal</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>CanvasMode</name>
+        <value>
+            <stringValue>AUTO_LAYOUT_CANVAS</stringValue>
+        </value>
+    </processMetadataValues>
+    <processMetadataValues>
+        <name>OriginBuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>Flow</processType>
+    <recordCreates>
+        <description>Cria um novo registro de Cliente com os dados informados na tela.</description>
+        <name>Criar_Cliente</name>
+        <label>Criar Cliente</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignRecordIdToReference>varClienteId</assignRecordIdToReference>
+        <connector>
+            <targetReference>Dados_da_Reserva</targetReference>
+        </connector>
+        <inputAssignments>
+            <field>CPF__c</field>
+            <value>
+                <elementReference>CPF_Cliente</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>E_mail__c</field>
+            <value>
+                <elementReference>Email_Cliente.value</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>Nome_do_Cliente</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Cliente__c</object>
+    </recordCreates>
+    <recordCreates>
+        <description>Cria o registro da reserva com os dados informados pelo cliente.</description>
+        <name>Criar_Reserva</name>
+        <label>Criar Reserva</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <inputAssignments>
+            <field>Cliente__c</field>
+            <value>
+                <elementReference>varClienteId</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Data_da_Reserva__c</field>
+            <value>
+                <elementReference>$Flow.CurrentDateTime</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Forma_de_Pagamento__c</field>
+            <value>
+                <elementReference>Forma_de_Pagamento</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Pacote_de_Viagem__c</field>
+            <value>
+                <elementReference>Buscar_Pacote.Id</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Quantidade_de_membros__c</field>
+            <value>
+                <elementReference>Quantidade_de_Pessoas</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Status_da_Reserva__c</field>
+            <value>
+                <stringValue>Pendente</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Valor_da_Reserva__c</field>
+            <value>
+                <elementReference>Valor_da_Reserva</elementReference>
+            </value>
+        </inputAssignments>
+        <object>Reserva__c</object>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordCreates>
+    <recordLookups>
+        <name>Buscar_Pacote</name>
+        <label>Buscar Pacote</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Identificar_Cliente</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>recordId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>Pacote_de_Viagem__c</object>
+        <sortField>Id</sortField>
+        <sortOrder>Desc</sortOrder>
+        <storeOutputAutomatically>true</storeOutputAutomatically>
+    </recordLookups>
+    <screens>
+        <name>Aviso_de_Indisponibilidade</name>
+        <label>Aviso de Indisponibilidade</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Criar_Reserva</targetReference>
+        </connector>
+        <fields>
+            <name>MesangemDeErro</name>
+            <fieldText>&lt;p&gt;&lt;strong style=&quot;color: rgb(234, 32, 32); font-size: 14px;&quot;&gt;Não há vagas suficientes!&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;&lt;br&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;A quantidade de pessoas solicitada excede o número de vagas disponíveis neste pacote.&lt;/span&gt;&lt;/p&gt;&lt;p&gt;&lt;span style=&quot;font-size: 12px;&quot;&gt;Reduza a quantidade de pessoas ou escolha outro pacote para continuar.&lt;/span&gt;&lt;/p&gt;</fieldText>
+            <fieldType>DisplayText</fieldType>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Dados_da_Reserva</name>
+        <label>Dados da Reserva</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>true</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>true</allowPause>
+        <connector>
+            <targetReference>Verificar_Disponibilidade_de_Vagas</targetReference>
+        </connector>
+        <fields>
+            <name>Valor_da_Reserva</name>
+            <dataType>Currency</dataType>
+            <fieldText>Valor da Reserva</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <scale>2</scale>
+        </fields>
+        <fields>
+            <name>Forma_de_Pagamento</name>
+            <choiceReferences>Opcoes_Forma_Pagamento</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Forma de Pagamento</fieldText>
+            <fieldType>DropdownBox</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Quantidade_de_Pessoas</name>
+            <dataType>Number</dataType>
+            <fieldText>Quantidade de Pessoas</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <scale>0</scale>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>true</showHeader>
+    </screens>
+    <screens>
+        <description>Tela para cadastrar um novo cliente com nome, CPF e e-mail.</description>
+        <name>Dados_do_Novo_Cliente</name>
+        <label>Dados do Novo Cliente</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Criar_Cliente</targetReference>
+        </connector>
+        <fields>
+            <name>Nome_do_Cliente</name>
+            <dataType>String</dataType>
+            <fieldText>Nome do Cliente</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>CPF_Cliente</name>
+            <dataType>String</dataType>
+            <fieldText>CPF</fieldText>
+            <fieldType>InputField</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <fields>
+            <name>Email_Cliente</name>
+            <extensionName>flowruntime:email</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>E-mail</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>disabled</name>
+                <value>
+                    <booleanValue>false</booleanValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <description>Localiza um cliente existente ou cadastrar um novo cliente.</description>
+        <name>Identificar_Cliente</name>
+        <label>Identificar Cliente</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Decidir_Opcao_Cliente</targetReference>
+        </connector>
+        <fields>
+            <name>Opcao_Cliente</name>
+            <choiceReferences>Buscar_Cliente_Existente</choiceReferences>
+            <choiceReferences>Cadastrar_Novo_Cliente</choiceReferences>
+            <dataType>String</dataType>
+            <fieldText>Como deseja informar o cliente?</fieldText>
+            <fieldType>RadioButtons</fieldType>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <screens>
+        <name>Selecionar_Cliente</name>
+        <label>Selecionar Cliente</label>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <allowBack>false</allowBack>
+        <allowFinish>true</allowFinish>
+        <allowPause>false</allowPause>
+        <connector>
+            <targetReference>Armazenar_ID_do_Cliente_Selecionado</targetReference>
+        </connector>
+        <fields>
+            <name>Lookup_Cliente</name>
+            <extensionName>flowruntime:lookup</extensionName>
+            <fieldType>ComponentInstance</fieldType>
+            <inputParameters>
+                <name>label</name>
+                <value>
+                    <stringValue>Buscar Cliente</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>fieldApiName</name>
+                <value>
+                    <stringValue>Cliente__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>objectApiName</name>
+                <value>
+                    <stringValue>Reserva__c</stringValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>maxValues</name>
+                <value>
+                    <numberValue>1.0</numberValue>
+                </value>
+            </inputParameters>
+            <inputParameters>
+                <name>required</name>
+                <value>
+                    <booleanValue>true</booleanValue>
+                </value>
+            </inputParameters>
+            <inputsOnNextNavToAssocScrn>UseStoredValues</inputsOnNextNavToAssocScrn>
+            <isRequired>true</isRequired>
+            <storeOutputAutomatically>true</storeOutputAutomatically>
+        </fields>
+        <showFooter>true</showFooter>
+        <showHeader>false</showHeader>
+    </screens>
+    <start>
+        <locationX>0</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Buscar_Pacote</targetReference>
+        </connector>
+    </start>
+    <status>Active</status>
+    <variables>
+        <name>recordId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+    <variables>
+        <name>varClienteId</name>
+        <dataType>String</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+    </variables>
+</Flow>

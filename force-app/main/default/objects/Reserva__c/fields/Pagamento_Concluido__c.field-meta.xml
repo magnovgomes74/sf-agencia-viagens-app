@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Pagamento_Concluido__c</fullName>
+    <description>Conclua o pagamento da sua reserva.</description>
+    <formula>(Valor_Pago__c +  Desconto_Calculado__c )  &gt;=  Valor_Pago__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Pagamento Concluído</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

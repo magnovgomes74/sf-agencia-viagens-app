@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<RecordType xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Sazonal</fullName>
+    <active>true</active>
+    <label>Sazonal</label>
+    <picklistValues>
+        <picklist>Nivel_de_Luxo__c</picklist>
+        <values>
+            <fullName>Conforto</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Econômico</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Luxo</fullName>
+            <default>false</default>
+        </values>
+        <values>
+            <fullName>Premium</fullName>
+            <default>false</default>
+        </values>
+    </picklistValues>
+</RecordType>

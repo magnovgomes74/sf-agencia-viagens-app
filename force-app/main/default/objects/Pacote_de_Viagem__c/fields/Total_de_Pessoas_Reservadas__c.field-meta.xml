@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_de_Pessoas_Reservadas__c</fullName>
+    <description>Soma a quantidade de membros das reservas não canceladas vinculadas ao pacote.</description>
+    <label>Total de Pessoas Reservadas</label>
+    <summarizedField>Reserva__c.Quantidade_de_membros__c</summarizedField>
+    <summaryFilterItems>
+        <field>Reserva__c.Status_da_Reserva__c</field>
+        <operation>notEqual</operation>
+        <value>Cancelada</value>
+    </summaryFilterItems>
+    <summaryForeignKey>Reserva__c.Pacote_de_Viagem__c</summaryForeignKey>
+    <summaryOperation>sum</summaryOperation>
+    <trackTrending>false</trackTrending>
+    <type>Summary</type>
+</CustomField>

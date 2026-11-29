@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Continente_Obrigatorio</fullName>
+    <active>true</active>
+    <description>Impede cadastrar destino em o continente.</description>
+    <errorConditionFormula>ISBLANK(
+        TEXT
+           (Continente__c)
+       )</errorConditionFormula>
+    <errorDisplayField>Continente__c</errorDisplayField>
+    <errorMessage>O continente é obrigatório.</errorMessage>
+</ValidationRule>

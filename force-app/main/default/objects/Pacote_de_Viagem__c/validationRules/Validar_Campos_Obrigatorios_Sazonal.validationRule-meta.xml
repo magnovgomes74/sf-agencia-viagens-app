@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Validar_Campos_Obrigatorios_Sazonal</fullName>
+    <active>true</active>
+    <description>Impede salvar pacotes sazonais sem data de início, data de término e limite de pessoas.</description>
+    <errorConditionFormula>AND(
+     RecordTypeId = &quot;012aj00000F9WhZAAV&quot;,
+      OR(
+          ISBLANK(Data_de_Inicio__c),
+          ISBLANK(Data_de_Termino__c),
+           ISBLANK(Limite_de_Pessoas__c)
+      )
+    )</errorConditionFormula>
+    <errorMessage>Para pacotes sazonais, preencha Data de Início, Data de Término e Limite de Pessoas.</errorMessage>
+</ValidationRule>

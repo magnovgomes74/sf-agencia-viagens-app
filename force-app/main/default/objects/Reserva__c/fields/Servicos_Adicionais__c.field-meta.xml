@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Servicos_Adicionais__c</fullName>
+    <description>Você pode selecionar quantas opções quiser.</description>
+    <label>Serviços Adicionais</label>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>MultiselectPicklist</type>
+    <valueSet>
+        <restricted>true</restricted>
+        <valueSetDefinition>
+            <sorted>false</sorted>
+            <value>
+                <fullName>Upgrade de hotel</fullName>
+                <default>false</default>
+                <label>Upgrade de hotel</label>
+            </value>
+            <value>
+                <fullName>Translado casa-aeroporto</fullName>
+                <default>false</default>
+                <label>Translado casa-aeroporto</label>
+            </value>
+            <value>
+                <fullName>Passeios</fullName>
+                <default>false</default>
+                <label>Passeios</label>
+            </value>
+            <value>
+                <fullName>Adicional de bagagem</fullName>
+                <default>false</default>
+                <label>Adicional de bagagem</label>
+            </value>
+            <value>
+                <fullName>Refeição</fullName>
+                <default>false</default>
+                <label>Refeição</label>
+            </value>
+            <value>
+                <fullName>Prioridade em filas</fullName>
+                <default>false</default>
+                <label>Prioridade em filas</label>
+            </value>
+        </valueSetDefinition>
+    </valueSet>
+    <visibleLines>6</visibleLines>
+</CustomField>

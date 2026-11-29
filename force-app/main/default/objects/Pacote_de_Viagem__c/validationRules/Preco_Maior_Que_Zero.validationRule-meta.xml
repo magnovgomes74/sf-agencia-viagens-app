@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Preco_Maior_Que_Zero</fullName>
+    <active>true</active>
+    <description>verifica se Preço Base está vazio ou é menor ou igual a zero</description>
+    <errorConditionFormula>OR(
+   ISBLANK(Preco_Base__c),
+   Preco_Base__c &lt;= 0
+  )</errorConditionFormula>
+    <errorDisplayField>Preco_Base__c</errorDisplayField>
+    <errorMessage>Preço Base seja obrigatório e maior que zero.</errorMessage>
+</ValidationRule>

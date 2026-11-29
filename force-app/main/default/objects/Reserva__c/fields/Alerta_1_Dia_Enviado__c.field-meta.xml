@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Alerta_1_Dia_Enviado__c</fullName>
+    <defaultValue>false</defaultValue>
+    <label>Alerta 1 Dia Enviado</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

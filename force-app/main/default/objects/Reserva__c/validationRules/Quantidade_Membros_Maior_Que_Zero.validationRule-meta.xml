@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quantidade_Membros_Maior_Que_Zero</fullName>
+    <active>true</active>
+    <description>Impede cadastrar reservas com quantidade de membros menor ou igual a zero.</description>
+    <errorConditionFormula>OR(
+   ISBLANK(Quantidade_de_membros__c),
+   Quantidade_de_membros__c &lt;= 0
+   )</errorConditionFormula>
+    <errorDisplayField>Quantidade_de_membros__c</errorDisplayField>
+    <errorMessage>A quantidade de membros deve ser maior que zero.</errorMessage>
+</ValidationRule>

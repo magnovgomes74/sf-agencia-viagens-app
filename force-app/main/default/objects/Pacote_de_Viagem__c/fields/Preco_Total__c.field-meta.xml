@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Preco_Total__c</fullName>
+    <formula>(Preco_Base__c * Duracao__c) *
+CASE(
+    TEXT(Nivel_de_Luxo__c),
+    &quot;Economico&quot;, 1,
+    &quot;Conforto&quot;, 1.2,
+    &quot;Luxo&quot;, 1.5,
+    &quot;Premium&quot;, 2.0,
+    1
+) *
+Numero_de_Reservas__c</formula>
+    <formulaTreatBlanksAs>BlankAsZero</formulaTreatBlanksAs>
+    <label>Preço Total</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <trackTrending>false</trackTrending>
+    <type>Currency</type>
+</CustomField>

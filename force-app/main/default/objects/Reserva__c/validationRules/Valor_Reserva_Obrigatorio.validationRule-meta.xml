@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Valor_Reserva_Obrigatorio</fullName>
+    <active>true</active>
+    <description>Impede cadastrar reservas com valor menor ou igual a zero.</description>
+    <errorConditionFormula>OR(
+    ISBLANK(Valor_da_Reserva__c),
+    Valor_da_Reserva__c &lt;= 0
+)</errorConditionFormula>
+    <errorDisplayField>Valor_da_Reserva__c</errorDisplayField>
+    <errorMessage>Impede cadastrar reservas com valor menor ou igual a zero.</errorMessage>
+</ValidationRule>

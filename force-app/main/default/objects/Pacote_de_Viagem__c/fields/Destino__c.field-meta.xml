@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Destino__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Destino</label>
+    <referenceTo>Destino__c</referenceTo>
+    <relationshipLabel>Pacote de Viagens</relationshipLabel>
+    <relationshipName>Pacote_de_Viagens</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>
